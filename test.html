@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(https://media.discordapp.net/attachments/1296154923783950346/1322563906300018739/giphy.webp?ex=6771551f&is=6770039f&hm=b9640f75498595d33f66afc0a876a2985bfb127677e05348fe797dd17df3ed19&=&animated=true&width=566&height=566); /* Schwarzer Hintergrund */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff; /* Weißer Text */
+            perspective: 1500px; /* 3D-Effekt für das Hover */
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            animation: slideDown 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #aaa;
+            animation: slideDown 1s ease-out 0.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: #222;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .ipad-container {
+            width: 300px;
+            height: 420px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+            margin: 40px auto;
+        }
+
+        .ipad {
+            width: 100%;
+            height: 100%;
+            background: #333;
+            border-radius: 40px;
+            border: 10px solid #666;
+            position: absolute;
+            transform: rotateY(0deg);
+            backface-visibility: hidden; /* Verhindert, dass die Vorderseite sichtbar wird, wenn sie dreht */
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+        }
+
+        .ipad-screen {
+            width: 100%;
+            height: 100%;
+            background: url('https://cdn.discordapp.com/attachments/1322537793267695647/1322555196055883846/4c20f473b586ab37000479f54b60e0c5.jpg?ex=67714d02&is=676ffb82&hm=b53655b6157d9948697a83623896fa55e4132b30c89172e00515ac6c0ff6bd35&');
+            background-size: cover;
+            margin: 0;
+            border-radius: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+        }
+
+        .ipad-back {
+            width: 100%;
+            height: 100%;
+            background: url('https://cdn.discordapp.com/attachments/1322537793267695647/1322580636610854984/ipad-pro-finish-select-202405-13inch-spaceblack-glossy-wifi_AV1_GEO_EMEA.png?ex=677164b4&is=67701334&hm=976e7945c101d47819ac8ac25c552529e2e0623735fa4baa254b049f0e40b388&');
+            background-size: cover; /* Das Bild auf die Größe des Elements skalieren */
+            background-repeat: no-repeat;
+            background-position: center;
+            border-radius: 40px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotateY(180deg); /* Rückseite initial um 180 Grad drehen */
+            backface-visibility: hidden;
+        }
+
+        .ipad-container:hover {
+            transform: rotateY(180deg); /* Dreht das iPad und zeigt die Rückseite an */
+        }
+
+        footer {
+            text-align: center;
+            background-color: #333;
+            color: #aaa;
+            padding: 10px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+/*-----------Eigenschaften----------*/
+
+.eigenschaften{
+            width: 100%;
+            margin: auto;
+            text-align: center;
+            padding-top: 100px;
+            background-color: #111;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        h1{
+            font-size: 36px;
+            font-weight: 600;
+        }
+        p{
+            color: #fff;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 22px;
+            padding: 10px;
+        }
+        .row{
+            margin-top: 5%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .course-col{
+            flex-basis: 31%;
+            background: #333;
+            border-radius: 10px;
+            margin-bottom: 5%;
+            padding: 20px 12px;
+            box-sizing: border-box;
+            transition: 0.5s;
+        }
+        h3{
+         text-align: center;
+         font-weight: 600;
+         margin: 10px 0;   
+        }
+        .course-col:hover{
+            box-shadow: 0 0 20px 0px rgba(230, 3, 3, 0.993);
+        }
+        @media(max-width: 700px){
+            .row{
+                flex-direction: column;
+            }
+        }
+        
+        /*-----------Cleverbridge----------*/
+
+        .cleverbridge {
+            padding: 40px 20px;
+            background-color: #111;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+        }
+        h2{
+            text-align: center;
+            font-size: 34px;
+        }
+        p{
+            color: #fff;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 22px;
+            padding: 10px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .zweispalten-liste {
+            flex: 1;
+            padding: 20px;
+            margin: 0;
+            list-style-type: disc;
+        }
+
+        .zweispalten-liste h4 {
+            width: 100%;
+        }
+
+        .image-container {
+            flex: 1;
+            padding: 20px 12px;
+            display: flex;
+            justify-content: center;
+            transition: 0.5s;
+            box-sizing: border-box;
+            border-radius: 30px;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        .image-container:hover{
+            box-shadow: 0 0 20px 0px rgba(230, 3, 3, 0.993);
+        }
+
+
+/*-----------Expansionsstrategien----------*/
+        .expansion{
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+            padding-top: 100px;
+            background-color: #111;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        .campus-col{
+            flex-basis: 31%;
+            border-radius: 10px;
+            margin-bottom: 5%;
+            text-align: left;
+        }
+        .campus-col img{
+            width: 100%;
+            border-radius: 10px;
+            transition: 0.5s;
+        }
+        .campus-col p{
+            padding: 0;
+            text-align: left;
+        }
+        .campus-col h3{
+            margin-top: 16px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .campus-col img:hover{
+            box-shadow: 0 0 20px 0px rgba(230, 3, 3, 0.993);
+        }
+
+
+/*-----------Kontakt------------*/
+    .kontakt{
+         width: 100%;
+            margin-top: 10px;
+             text-align: center;
+            padding-top: 10px;
+            padding-bottom:10px;
+            background-color: #111;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+    }
+
+
+    </style>
+</head>
+ <body>
+
+    <header>
+        <h1>Das iPad Pro bei Cleverbridge</h1>
+        <p>Neues Pro Design. Unglaublich Mobil. Das dünnste Apple Produkt aller Zeiten.</p>
+    </header>
+
+    <nav>
+        <a href="#eigenschaften">Eigenschaften</a>
+        <a href="#about">Über Cleverbridge</a>
+        <a href="#expand">Expansionsstrategien</a>
+        <a href="#contact"> Konakt </a>
+         </nav>
+
+    <div class="container">
+        <h2>Gemacht, um einen Unterschied zu machen.</h2>
+        <div class="ipad-container">
+            <div class="ipad">
+                <div class="ipad-screen"></div>
+            </div>
+            <div class="ipad-back"></div> <!-- Rückseite -->
+        </div>
+        <p>Erledige profes­sionelle Workflows mit der Einfachheit von iPadOS und fantastischen Apps.</p>
+    </div>
+    <section class="eigenschaften">
+        <div id="eigenschaften"></div>
+        <h1>Eigenschaften</h1>
+        <h2>Das iPad Pro 2024 bietet mehrere herausragende Eigenschaften:</h2>
+
+        <div class="row">
+            <div class="course-col">
+                <h3>M4-Chip</h3>
+                <p>Der neue M4-Chip sorgt für eine außergewöhnliche Leistung und Effizienz. Er ermöglicht das reibungslose Arbeiten mit komplexen Anwendungen, sei es für professionelle Videobearbeitung oder anspruchsvolle Design-Projekte. Gleichzeitig optimiert der Chip die Akkulaufzeit, sodass du den ganzen Tag arbeiten kannst, ohne ständig nach einer Steckdose suchen zu müssen.</p>
+                </div>
+
+                <div class="course-col">
+                <h3>Ultra Retina XDR Display</h3>
+                <p>Das 12,9-Zoll-Display des iPad Pro 2024 bietet eine herausragende Bildqualität mit einer Auflösung von 2732 x 2048 Pixeln. Es bietet lebendige Farben, hohe Helligkeit und einen hohen Kontrast, sodass alles von Fotos über Videos bis hin zu Texten gestochen scharf und lebendig aussieht. Perfekt für kreative Profis und Medienkonsum.</p>
+                </div>
+
+                <div class="course-col">
+                <h3>Apple Pencil Pro Unterstützung</h3>
+                <p>Mit der Unterstützung des neuen Apple Pencil Pro bietet das iPad Pro 2024 eine nahezu latenzfreie Eingabe, die für präzises Zeichnen und Notizen unerlässlich ist. Der Apple Pencil ermöglicht kreative Anwendungen wie das Erstellen von Skizzen, Illustrationen und digitaler Kunst auf höchstem Niveau, mit erweiterten Funktionen wie Druck- und Neigungsempfindlichkeit.</p>
+                </div>
+
+            </div>
+    </section>
+    
+    <section class="cleverbridge">
+    <div id="about"></div>
+        <h2>Über Cleverbridge</h2>
+        <h3>Was ist Cleverbridge?</h3>
+        <p>Cleverbridge ist ein E-Commerce-Dienstleister, der Unternehmen beim Verkauf digitaler Produkte und Dienstleistungen unterstützt, z. B. durch Zahlungsabwicklung, Abonnementsverwaltung und globalen Vertrieb.</p>
+        
+        <h3>Vorteile und Nachteile des iPads bei Cleverbridge</h3>
+        <div class="content-wrapper">
+            <div class="zweispalten-liste">
+                <h4>Pro:</h4>
+                <ul>
+                    <li>Mobilität: Leicht und tragbar</li>
+                    <li>Leistungsstark: Desktop-ähnliche Performance</li>
+                    <li>Kreativität: Apple Pencil-Unterstützung</li>
+                    <li>Apps: Zugriff auf spezialisierte E-Commerce-Tools</li>
+                    <li>Flexibilität: Tablet oder Laptop-Ersatz</li>
+                    <li>Zusammenarbeit: Perfekt für virtuelle Meetings</li>
+                    <li>Sicherheit: Hohe Datenschutzstandards</li>
+                </ul>
+            </div>
+
+            <div class="image-container">
+                <img src="https://media.discordapp.net/attachments/1322537793267695647/1322598873813749833/slide_3A__fmel0mesnxqq_large.jpg?ex=677175b0&is=67702430&hm=8bb8520002bab962b6df6c3e94107d6766b35a3a03503be7f8041a8c95fb871c&=&format=webp&width=720&height=590">
+            </div>
+            
+            <div class="zweispalten-liste">
+                <h4>Contra:</h4>
+                <ul>
+                    <li>Kosten: Hoher Preis und Zubehör</li>
+                    <li>Eingeschränkte Software: Weniger Desktop-Apps</li>
+                    <li>Ergonomie: Nicht für langes Arbeiten optimiert</li>
+                    <li>Speicherplatz: Nicht erweiterbar</li>
+                    <li>Anschlüsse: Wenige Ports, viele Adapter nötig</li>
+                    <li>Reparaturen: Hohe Kosten bei Display-Schäden</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <section class="expansion">
+        <div id="expand">
+            <h2>Expansionsstrategien</h2>
+            <p> Expansionsstrategien für das iPad Pro 2024 in Verbindung mit Cleverbridge </p>
+            <div class="row">
+                <div class="campus-col">
+                    <img src="images/cafe.png">
+                    <div class="layer">
+                        <h3>Produktivität 5G</h3>
+                        <p>Durch die 5G-Konnektivität könnte das iPad Pro 2024 die Produktivität der Cleverbridge-Mitarbeiter auf Geschäftsreisen oder bei Remote-Arbeiten deutlich verbessern.</p>
+                    </div>
+                </div>
+
+                <div class="campus-col">
+                    <img src="images/projekt.png">
+                    <div class="layer">
+                        <h3>Effizienz</h3>
+                        <p>Augmented Reality auf dem iPad Pro könnte Cleverbridge helfen, ihre Teamkommunikation und Kundenerfahrungen durch immersive, interaktive Präsentationen und Schulungen zu verbessern.</p>
+                    </div>
+                </div>
+
+                <div class="campus-col">
+                    <img src="images/nachhaltig.png">
+                    <div class="layer">
+                        <h3>Nachhaltigkeit</h3>
+                        <p>Die nachhaltige Produktion des iPad Pro und der Einsatz von umweltfreundlichen Materialien würden gut zu Cleverbridge's grünen Initiativen passen und eine umweltbewusste Arbeitsweise fördern. </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="kontakt">
+        <div id="contact">
+            <h2> Kontakt </h2>
+            <h3> Haben Sie weitere fragen? Kein Problem! Kontaktieren Sie uns:</h3>
+            <ul>
+                <li>s240312@th-ab.de Cicek, Tuanna </li>
+                <li>s240647@th-ab.de Kruschinski, Sascha </li>
+            </ul>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>&copy; Designed by Tuanna & Sascha.</p>
+    </footer>
+
+    
+</body>
+</html>
